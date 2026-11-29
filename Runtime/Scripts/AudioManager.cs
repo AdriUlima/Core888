@@ -33,7 +33,7 @@ namespace Adri888.Audio
         [SerializeField] private Dictionary<int, BGMEnum> sceneDict;
         [SerializeField] private Dictionary<BGMEnum,TSound> bgmDict;// => bgmCatalog.bgmDict;
         [SerializeField] private Dictionary<SFXEnum, TSound> sfxDict;
-        private AudioBackend<TSound,TParameter> backend; //FmodAudioBackend
+        [SerializeField] private AudioBackend<TSound,TParameter> backend; //FmodAudioBackend
 
         void Awake()
         {

@@ -298,21 +298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82cef5037aa8d074396805d0e6ae8c68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.adri888.Core::Adri888.GameManager
-  cameraController: {fileID: 0}
-  normalMat: {fileID: 0}
-  ripperSelectedMat: {fileID: 0}
-  selectedSkill: -1
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  pushableLayer:
-    serializedVersion: 2
-    m_Bits: 0
   selectionTarget: 0
-  ripperSO: {fileID: 0}
-  whatCanBePushed:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!1 &5753135721253997903
 GameObject:
   m_ObjectHideFlags: 0
@@ -323,7 +309,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3524224601277006867}
   - component: {fileID: 326428305385324615}
-  - component: {fileID: 3279455843701695181}
   - component: {fileID: 2239638617282208273}
   - component: {fileID: 5280651016925464078}
   m_Layer: 0
@@ -366,27 +351,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0fd6ecb4ce4b594c93f95522bd99570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.adri888.Core::Adri888.Bootstrap
-  _core: {fileID: 3279455843701695181}
+  _core: {fileID: 0}
   _game: {fileID: 2868043701449405491}
   _input: {fileID: 8797283650446485965}
-  _audio: {fileID: 2162772731709173816}
+  _audio: {fileID: 0}
   _ui: {fileID: 7382271063464829479}
   _prefs: {fileID: 2239638617282208273}
   eventSystem: {fileID: 8519986661931556830}
---- !u!114 &3279455843701695181
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5753135721253997903}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc52b9fb9a1f16349b2769a7d90d2868, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: com.adri888.Core::Adri888.Core
-  duration: 0.6
-  cameraController: {fileID: 0}
 --- !u!114 &2239638617282208273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -420,7 +391,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1749525338199974143}
-  - component: {fileID: 2162772731709173816}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -443,25 +413,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3524224601277006867}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2162772731709173816
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7464133503476498270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7de7cf96658d8b48933191eefb80806, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: com.adri888.Core::Adri888.AudioManager
-  MasterVolume: 100
-  BgmVolume: 100
-  SfxVolume: 100
-  paramDict: []
-  bgmDict: []
-  sfxDict: []
-  sceneDict: []
 --- !u!1 &8313353729710459065
 GameObject:
   m_ObjectHideFlags: 0
@@ -577,12 +528,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e30eb2a7d1cfab4383c1dff95bead4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: com.adri888.Core::Adri888.UIManager
-  lockedIcon: {fileID: 0}
-  healthText: {fileID: 0}
   _normalColor: {r: 1, g: 1, b: 1, a: 1}
-  _dangerColor: {r: 1, g: 0, b: 0, a: 1}
-  _selectedColor: {r: 0, g: 1, b: 0, a: 1}
-  skillButtons: []
 --- !u!1 &8519986661931556830
 GameObject:
   m_ObjectHideFlags: 0

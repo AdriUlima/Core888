@@ -1,10 +1,9 @@
+using Adri888.Audio;
 using System;
 using UnityEngine;
 
 namespace Adri888
 {
-    using static Adri888Core;
-
     public class PrefsManager : MonoBehaviour
     {
         #region Setters_Getters
@@ -21,7 +20,7 @@ namespace Adri888
         public string GetString(string key, string _default) => PlayerPrefs.GetString(key, _default);
         #endregion
 
-        public void LoadPlayerPrefs()
+        public void LoadPlayerPrefs(CoreAudioManager audioManager)
         {
             audioManager.SetMasterVolume(GetInt("vol_master", 100));
             audioManager.SetMusicVolume(GetInt("vol_music", 100));

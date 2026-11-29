@@ -21,8 +21,8 @@ namespace Adri888
         public void OnClick() => uiManager.SelectButton(pos);
         public void OnSelect(BaseEventData eventData)
         {
-            gameManager.TriggerSkill(pos);
-            SetColor(uiManager._selectedColor);
+            //gameManager.TriggerSkill(pos);
+            //SetColor(uiManager._selectedColor);
         }
         public void OnDeselect(BaseEventData eventData) => SetColor(uiManager._normalColor);
         public void PaintSelected() => selectable.Select();

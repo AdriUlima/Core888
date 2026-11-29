@@ -2,117 +2,81 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using FMOD.Studio;
-using FMODUnity;
-using STOP_MODE = FMOD.Studio.STOP_MODE;
 
-namespace Adri888
+namespace Adri888.Audio
 {
-    public class AudioManager : MonoBehaviour
+    public abstract class CoreAudioManager : MonoBehaviour
     {
-        void Awake() => BuildLookup();
+        public int MasterVolume { get; protected set; } = 100;
+        public int BgmVolume { get; protected set; } = 100;
+        public int SfxVolume { get; protected set; } = 100;
 
-        [HideInInspector] public int MasterVolume = 100, BgmVolume = 100, SfxVolume = 100;
-        private Bus masterBus, bgmBus, sfxBus;
-        private EventInstance bgmInstance;
-        [SerializeField] private Dictionary<ParamEnum, string> paramDict;
-        private Dictionary<ParamEnum,PARAMETER_ID> pidDict;
-        [SerializeField] private Dictionary<BGMEnum, EventReference> bgmDict;
-        [SerializeField] private Dictionary<SFXEnum, EventReference> sfxDict;
-        [SerializeField] private Dictionary<int, EventReference> sceneDict;
+        public abstract void Initialize();
+        public abstract void StopBGM(bool allowFadeOut = false);
+        public abstract void SetMasterVolume(int value);
+        public abstract void SetMusicVolume(int value);
+        public abstract void SetSfxVolume(int value);
+        protected int SetVolume(string key, int value, Action<float> backendVolume)
+        {
+            backendVolume(value / 100f);
+            PlayerPrefs.SetInt(key, value);
+            return value;
+        }
+    }
 
+    public abstract class CoreAudioManager<BGMEnum, SFXEnum, ParamEnum, TSound, TParameter> : CoreAudioManager
+        where BGMEnum : struct, Enum where SFXEnum : struct, Enum where ParamEnum : struct, Enum
+    {
+        [SerializeField] private Dictionary<ParamEnum,string> paramDict;
+        private Dictionary<ParamEnum,TParameter> pidDict;
+        [SerializeField] private BGMCatalog<BGMEnum> bgmCatalog;
+        [SerializeField] private Dictionary<int, BGMEnum> sceneDict;
+        [SerializeField] private Dictionary<BGMEnum,TSound> bgmDict;// => bgmCatalog.bgmDict;
+        [SerializeField] private Dictionary<SFXEnum, TSound> sfxDict;
+        private AudioBackend<TSound,TParameter> backend; //FmodAudioBackend
+
+        void Awake()
+        {
+            //todo: validar interface
+            backend.Initialize();
+            BuildLookup();
+        }
         private void BuildLookup()
         {
-            BuildLookup(paramDict, pidDict, p =>
-            {
-                RuntimeManager.StudioSystem.getParameterDescriptionByName(p.Value, out var desc);
-                return desc.id;
-            });
-        }
-        private void BuildLookup<K, Vi, Vf>(Dictionary<K, Vi> dictI, Dictionary<K, Vf> dictF, Func<KeyValuePair<K, Vi>, Vf> lookupAction)
-        {
-            dictF = new();
-            if (dictI == null || dictI.Count == 0) return;
-            foreach (KeyValuePair<K, Vi> p in dictI)
-            {
-                Vf v = lookupAction(p);
-                dictF[p.Key] = v;
-            }
-            foreach (KeyValuePair<K, Vf> aux in dictF)
-                Debug.Log(aux.Key + " " + aux.Value);
-        }
+            BuildLookup(paramDict, ref pidDict, p => backend.ResolveParameter(p.Value));
 
-        void Start()
-        {
-            masterBus = RuntimeManager.GetBus("bus:/");
-            bgmBus = RuntimeManager.GetBus("bus:/BGM");
-            sfxBus = RuntimeManager.GetBus("bus:/SFX");
+            static void BuildLookup<K, Vi, Vf>(Dictionary<K, Vi> dictI, ref Dictionary<K, Vf> dictF, Func<KeyValuePair<K, Vi>, Vf> lookupAction)
+            {
+                dictF = new();
+                if (dictI == null || dictI.Count == 0) return;
+                foreach (KeyValuePair<K, Vi> p in dictI)
+                {
+                    Vf v = lookupAction(p);
+                    dictF[p.Key] = v;
+                }
+                foreach (KeyValuePair<K, Vf> aux in dictF)
+                    Debug.Log(aux.Key + " " + aux.Value);
+            }
         }
 
         void OnEnable() => SceneManager.sceneLoaded += SceneLoaded;
         void OnDisable()
         {
             SceneManager.sceneLoaded -= SceneLoaded;
-            ReleaseBGMInstance();
+            backend.StopBGM();
         }
         private void SceneLoaded(Scene scene, LoadSceneMode loadMode) => PlayBGM(sceneDict[scene.buildIndex]);
 
-        public EventInstance CreateEventInstance(EventReference soundEvent) => RuntimeManager.CreateInstance(soundEvent);
-        private void ReleaseEventInstance(EventInstance eventInstance, bool allowFadeOut = false)
-        {
-            eventInstance.stop(allowFadeOut ? STOP_MODE.ALLOWFADEOUT : STOP_MODE.IMMEDIATE);
-            eventInstance.release();
-        }
+        public override void SetMasterVolume(int value) => MasterVolume = SetVolume("vol_master", value, backend.SetMasterVolume);
+        public override void SetMusicVolume(int value) => BgmVolume = SetVolume("vol_music", value, backend.SetMusicVolume);
+        public override void SetSfxVolume(int value) => SfxVolume = SetVolume("vol_sfx", value, backend.SetSfxVolume);
 
-        public void SetMasterVolume(int value) => SetVolume(ref MasterVolume, masterBus, "vol_master", value);
-        public void SetMusicVolume(int value) => SetVolume(ref BgmVolume, bgmBus, "vol_music", value);
-        public void SetSfxVolume(int value) => SetVolume(ref SfxVolume, sfxBus, "vol_sfx", value);
-        private void SetVolume(ref int volume, Bus bus, string key, int value)
-        {
-            volume = value;
-            bus.setMute(volume == 0);
-            bus.setVolume(value / 100f);
-            PlayerPrefs.SetInt(key, value);
-        }
+        public void PlayBGM(BGMEnum bgmEnum) => backend.PlayBGM(GetBgmFromEnum(bgmEnum));
+        public void PlaySfx(SFXEnum sfxEnum, Vector3 position) => backend.PlaySfx(GetSfxFromEnum(sfxEnum), position);
+        public void SetParameter(ParamEnum paramEnum, float value) => backend.SetParameter(GetParameterFromEnum(paramEnum), value);
 
-        public EventReference GetBgmFromEnum(BGMEnum bgmEnum) => bgmDict[bgmEnum];
-        public void PlayBGM(BGMEnum bgmEnum) => PlayBGM(GetBgmFromEnum(bgmEnum));
-        public void PlayBGM(EventReference bgmEvent)
-        {
-            if (bgmInstance.isValid()) ReleaseBGMInstance(true);
-            bgmInstance = CreateEventInstance(bgmEvent);
-            bgmInstance.start();
-        }
-        private void ReleaseBGMInstance(bool allowFadeOut = false) => ReleaseEventInstance(bgmInstance, allowFadeOut);
-
-        public EventReference GetSfxFromEnum(SFXEnum sfxEnum) => sfxDict[sfxEnum];
-        public void PlaySfx(SFXEnum sfxEnum, Vector3 position) => PlaySfx(GetSfxFromEnum(sfxEnum), position);
-        public void PlaySfx(EventReference sfxEvent, Vector3 position) => RuntimeManager.PlayOneShot(sfxEvent, position);
-
-        public PARAMETER_ID GetParameterFromEnum(ParamEnum paramEnum) => pidDict[paramEnum];
-        public void SetParameter(ParamEnum paramEnum, float value) => SetParameter(GetParameterFromEnum(paramEnum), value);
-        public void SetParameter(PARAMETER_ID pId, float value) => RuntimeManager.StudioSystem.setParameterByID(pId, value);
-    }
-
-    public enum BGMEnum
-    {
-        Menu
-    }
-
-    public enum SFXEnum
-    {
-        Click,
-        Baseball,
-        Bottle,
-        Chapita,
-        Bravo,
-        Boo,
-        Kids
-    }
-
-    public enum ParamEnum
-    {
-        PlayState,
-        SportState
+        public TSound GetBgmFromEnum(BGMEnum bgmEnum) => bgmDict[bgmEnum];
+        public TSound GetSfxFromEnum(SFXEnum sfxEnum) => sfxDict[sfxEnum];
+        public TParameter GetParameterFromEnum(ParamEnum paramEnum) => pidDict[paramEnum];
     }
 }

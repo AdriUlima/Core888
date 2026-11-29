@@ -12,7 +12,7 @@ namespace Adri888
         void Start()
         {
             //gameManager.OnSpawnRipper += SpawnRipper;
-            gameManager.OnRequestKillAllRippers += KillAllRippers;
+            //gameManager.OnRequestKillAllRippers += KillAllRippers;
             //poolRipper = new(ripperPrefab, 3);
             //poolRipper.Return(f);
         }
@@ -20,21 +20,10 @@ namespace Adri888
         void OnDestroy()
         {
             //gameManager.OnSpawnRipper -= SpawnRipper;
-            gameManager.OnRequestKillAllRippers -= KillAllRippers;
+            //gameManager.OnRequestKillAllRippers -= KillAllRippers;
         }
 
         //private void SpawnRipper(Vector3 pos) => Instantiate(ripperPrefab, pos, Quaternion.identity);
         //private void SpawnRipper(Vector3 pos) => poolRipper.Get(pos);
-
-        private void KillAllRippers()
-        {
-            /*FleshRipper[] rippers = FindObjectsByType<FleshRipper>(FindObjectsSortMode.None);
-            if (rippers.Length == 0)
-            {
-                gameManager.RestartLevel();
-                return;
-            }
-            foreach (FleshRipper ripper in rippers) ripper.RipperDead();*/
-        }
     }
 }

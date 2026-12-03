@@ -1,15 +1,11 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Tilemaps;
 
-namespace Adri888
+namespace Adri888.Gameplay
 {
-    using static Adri888Core;
-
-    public class GameManager : MonoBehaviour_UU, IUpdatable
+    public abstract class GameManager8 : MonoBehaviour
     {
-        public const float RayLength = 0.5f;
+        /*public const float RayLength = 0.5f;
         //[SerializeField] private CameraController cameraController;
         public enum SelectionTarget
         {
@@ -18,25 +14,27 @@ namespace Adri888
             Limb
         }
         [HideInInspector] public SelectionTarget selectionTarget;
-        private bool isRestarting;
+        private bool isRestarting;*/
 
         void Awake() => SceneManager.sceneLoaded += SceneLoaded;
         void OnDestroy() => SceneManager.sceneLoaded -= SceneLoaded;
 
-        private void SceneLoaded(Scene scene, LoadSceneMode loadMode)
+        protected void SceneLoaded(Scene scene, LoadSceneMode loadMode)
         {
             bool isGameplay = true;// core.IsGameplay();
             gameObject.SetActive(isGameplay);
             Time.timeScale = 1f;
-            if (!isGameplay) return;
+            if (isGameplay) GameplayLoaded();
 
             //LoadLevelData(scene.buildIndex - Core.MenusIndex - 1);
-            uiManager.UpdateSkillsUI();
-            isRestarting = false;
+            //uiManager.UpdateSkillsUI();
+            //isRestarting = false;
             //uiManager.UpdateHealth(HP, MaxHP);
         }
 
-        public void RestartLevel() => core.ReloadScene();
+        protected abstract void GameplayLoaded();
+
+        /*public void RestartLevel() => core.ReloadScene();
 
         public void OnUpdate()
         {
@@ -58,11 +56,11 @@ namespace Adri888
                 //cameraController target = null
                 OnAA();
                 uiManager.ClearUI();
-            }*/
+            }
         }
 
         //public void StartLevel(int n) => levelController.StartLevel(n);
         //public void PhaseCompleted() => levelController.PhaseCompleted();
-        //public void ExitLevel() => core.LoadScene(SceneTypes.Menu);
+        //public void ExitLevel() => core.LoadScene(SceneTypes.Menu);*/
     }
 }

@@ -8,10 +8,10 @@ using UnityEngine.SceneManagement;
 
 namespace Adri888
 {
-    public abstract class CoreCore : MonoBehaviour
+    public abstract class Core8 : MonoBehaviour
     {
         [SerializeField] private PrefsManager prefsManager;
-        [SerializeField] private Audio.CoreAudioManager audioManager;
+        [SerializeField] private Audio.AudioManager8 audioManager;
 
         public string[] LocaleNames { get; private set; }
         public string CurrentLocaleName => LocalizationSettings.SelectedLocale.LocaleName;
@@ -100,7 +100,7 @@ namespace Adri888
         }
     }
 
-    public abstract class CoreCore<ScenesEnum> : CoreCore
+    public abstract class Core8<ScenesEnum> : Core8
         where ScenesEnum : struct, Enum
     {
         public void LoadScene(ScenesEnum scenesEnum, TransitionMode loadMode = TransitionMode.None) => base.LoadScene(Convert.ToInt32(scenesEnum), loadMode);

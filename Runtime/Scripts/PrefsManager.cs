@@ -20,7 +20,7 @@ namespace Adri888
         public string GetString(string key, string _default) => PlayerPrefs.GetString(key, _default);
         #endregion
 
-        public void LoadPlayerPrefs(CoreAudioManager audioManager)
+        public void LoadPlayerPrefs(AudioManager8 audioManager)
         {
             audioManager.SetMasterVolume(GetInt("vol_master", 100));
             audioManager.SetMusicVolume(GetInt("vol_music", 100));

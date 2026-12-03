@@ -1,14 +1,15 @@
-using Adri888.Audio;
 using UnityEngine;
 
 namespace Adri888
 {
+    using Audio; using Gameplay;
+
     public class Bootstrap : MonoBehaviour
     {
-        [SerializeField] private CoreCore _core;
-        [SerializeField] private GameManager _game;
+        [SerializeField] private Core8 _core;
+        [SerializeField] private GameManager8 _game;
         [SerializeField] private InputManager _input;
-        [SerializeField] private CoreAudioManager _audio;
+        [SerializeField] private AudioManager8 _audio;
         [SerializeField] private UIManager _ui;
         [SerializeField] private PrefsManager _prefs;
         [SerializeField] private GameObject eventSystem;

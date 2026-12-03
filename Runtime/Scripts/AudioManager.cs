@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 namespace Adri888.Audio
 {
-    public abstract class CoreAudioManager : MonoBehaviour
+    public abstract class AudioManager8 : MonoBehaviour
     {
         public int MasterVolume { get; protected set; } = 100;
         public int BgmVolume { get; protected set; } = 100;
@@ -24,7 +24,7 @@ namespace Adri888.Audio
         }
     }
 
-    public abstract class CoreAudioManager<BGMEnum, SFXEnum, ParamEnum, TSound, TParameter> : CoreAudioManager
+    public abstract class AudioManager8<BGMEnum, SFXEnum, ParamEnum, TSound, TParameter> : AudioManager8
         where BGMEnum : struct, Enum where SFXEnum : struct, Enum where ParamEnum : struct, Enum
     {
         [SerializeField] private Dictionary<ParamEnum,string> paramDict;

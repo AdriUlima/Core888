@@ -5,7 +5,7 @@ namespace Adri888.Gameplay
 {
     public abstract class GameManager8 : MonoBehaviour
     {
-        [SerializeField] private LevelController levelController;
+        [SerializeField] protected LevelController levelController;
         /*public const float RayLength = 0.5f;
         //[SerializeField] private CameraController cameraController;
         public enum SelectionTarget

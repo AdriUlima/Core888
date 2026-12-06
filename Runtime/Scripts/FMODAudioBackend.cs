@@ -13,10 +13,6 @@ namespace Adri888.Audio
         private Bus masterBus, bgmBus, sfxBus;
         private EventInstance bgmInstance;
 
-        [SerializeField] private Dictionary<string, EventReference> events = new();
-        [SerializeField] private Dictionary<string, string> parameters = new();
-        private readonly Dictionary<string, PARAMETER_ID> parameterIds = new();
-
         public override void Initialize()
         {
             masterBus = RuntimeManager.GetBus(masterBusPath);
@@ -33,15 +29,15 @@ namespace Adri888.Audio
 
         public override void PlayBGM(EventReference bgmEvent)
         {
-            if (bgmInstance.isValid()) ReleaseBGMInstance(true);
+            if (bgmInstance.isValid()) StopBGM();
             bgmInstance = CreateEventInstance(bgmEvent);
             bgmInstance.start();
         }
         private void ReleaseBGMInstance(bool allowFadeOut = false) => ReleaseEventInstance(bgmInstance, allowFadeOut);
 
-        public override void StopBGM(bool allowFadeOut = false)
+        public override void StopBGM()
         {
-            throw new NotImplementedException();
+            ReleaseBGMInstance(true);
         }
 
         public override void PlaySfx(EventReference sfxEvent, Vector3 position) => RuntimeManager.PlayOneShot(sfxEvent, position);

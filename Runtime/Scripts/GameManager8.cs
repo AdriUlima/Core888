@@ -5,6 +5,7 @@ namespace Adri888.Gameplay
 {
     public abstract class GameManager8 : MonoBehaviour
     {
+        [SerializeField] private LevelController levelController;
         /*public const float RayLength = 0.5f;
         //[SerializeField] private CameraController cameraController;
         public enum SelectionTarget
@@ -57,9 +58,9 @@ namespace Adri888.Gameplay
                 OnAA();
                 uiManager.ClearUI();
             }
-        }
+        }*/
 
-        //public void StartLevel(int n) => levelController.StartLevel(n);
+        public void StartLevel(int n) => levelController.StartLevel(n);
         //public void PhaseCompleted() => levelController.PhaseCompleted();
         //public void ExitLevel() => core.LoadScene(SceneTypes.Menu);*/
     }

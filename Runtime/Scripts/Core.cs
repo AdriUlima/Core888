@@ -52,7 +52,7 @@ namespace Adri888
         public void ReloadScene() => LoadScene(CurrentSceneIndex);
         public void NextScene() => LoadScene(CurrentSceneIndex + 1);
         public void PreviousScene() => LoadScene(CurrentSceneIndex - 1);
-        /* por si acaso
+
         public async void LoadSceneAsync(int sceneIndex, TransitionMode tMode, UniTask waitTask)
         {
             bool noTransition = tMode == TransitionMode.None;
@@ -60,15 +60,15 @@ namespace Adri888
             op.allowSceneActivation = false;
             await UniTask.WhenAll(waitTask, AsyncLoaded());
             op.allowSceneActivation = true;
-            if (!noTransition) StartCoroutine(MakeTransition());
+            //if (!noTransition) StartCoroutine(MakeTransition());
 
             async UniTask AsyncLoaded()
             {
                 while (op.progress < 0.9f)
-                    await Task.Yield();
+                    await UniTask.Yield();
             }
 
-            IEnumerator MakeTransition()
+            /*IEnumerator MakeTransition()
             {
                 Scene oldScene = SceneManager.GetActiveScene(), newScene = SceneManager.GetSceneByBuildIndex(sceneIndex);
                 while (!op.isDone)
@@ -85,8 +85,8 @@ namespace Adri888
                 SceneManager.SetActiveScene(newScene);
                 Time.timeScale = 1f;
                 SceneManager.UnloadSceneAsync(oldScene);
-            }
-        }*/
+            }*/
+        }
 
         public void QuitGame()
         {
@@ -98,6 +98,15 @@ namespace Adri888
         Debug.LogError("No compatible");
 #endif
         }
+
+        public abstract bool IsGameplay();
+
+        public enum TransitionMode
+        {
+            None,
+            SlideRight
+        }
+        public abstract int GetLevelSelector();
     }
 
     public abstract class Core8<ScenesEnum> : Core8
@@ -105,12 +114,6 @@ namespace Adri888
     {
         public void LoadScene(ScenesEnum scenesEnum, TransitionMode loadMode = TransitionMode.None) => base.LoadScene(Convert.ToInt32(scenesEnum), loadMode);
         
-        public bool IsGameplay() => CurrentSceneIndex == 2; //todo
-    }
-
-    public enum TransitionMode
-    {
-        None,
-        SlideRight
+        public override bool IsGameplay() => CurrentSceneIndex == 2; //todo
     }
 }

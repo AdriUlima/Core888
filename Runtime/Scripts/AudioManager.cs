@@ -11,8 +11,7 @@ namespace Adri888.Audio
         public int BgmVolume { get; protected set; } = 100;
         public int SfxVolume { get; protected set; } = 100;
 
-        public abstract void Initialize();
-        public abstract void StopBGM(bool allowFadeOut = false);
+        public abstract void StopBGM();
         public abstract void SetMasterVolume(int value);
         public abstract void SetMusicVolume(int value);
         public abstract void SetSfxVolume(int value);
@@ -29,13 +28,13 @@ namespace Adri888.Audio
     {
         [SerializeField] private Dictionary<ParamEnum,string> paramDict;
         private Dictionary<ParamEnum,TParameter> pidDict;
-        [SerializeField] private BGMCatalog<BGMEnum> bgmCatalog;
+        //[SerializeField] private BGMCatalog<BGMEnum> bgmCatalog;
         [SerializeField] private Dictionary<int, BGMEnum> sceneDict;
         [SerializeField] private Dictionary<BGMEnum,TSound> bgmDict;// => bgmCatalog.bgmDict;
         [SerializeField] private Dictionary<SFXEnum, TSound> sfxDict;
         [SerializeField] private AudioBackend<TSound,TParameter> backend; //FmodAudioBackend
 
-        void Awake()
+        void Start()
         {
             //todo: validar interface
             backend.Initialize();
@@ -65,7 +64,10 @@ namespace Adri888.Audio
             SceneManager.sceneLoaded -= SceneLoaded;
             backend.StopBGM();
         }
-        private void SceneLoaded(Scene scene, LoadSceneMode loadMode) => PlayBGM(sceneDict[scene.buildIndex]);
+        private void SceneLoaded(Scene scene, LoadSceneMode loadMode)
+        {
+            if (sceneDict.TryGetValue(scene.buildIndex, out BGMEnum b)) PlayBGM(b);
+        }
 
         public override void SetMasterVolume(int value) => MasterVolume = SetVolume("vol_master", value, backend.SetMasterVolume);
         public override void SetMusicVolume(int value) => BgmVolume = SetVolume("vol_music", value, backend.SetMusicVolume);
@@ -78,5 +80,10 @@ namespace Adri888.Audio
         public TSound GetBgmFromEnum(BGMEnum bgmEnum) => bgmDict[bgmEnum];
         public TSound GetSfxFromEnum(SFXEnum sfxEnum) => sfxDict[sfxEnum];
         public TParameter GetParameterFromEnum(ParamEnum paramEnum) => pidDict[paramEnum];
+
+        public override void StopBGM()
+        {
+            backend.StopBGM();
+        }
     }
 }

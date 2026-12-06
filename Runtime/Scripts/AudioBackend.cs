@@ -5,7 +5,7 @@ namespace Adri888.Audio
     public abstract class AudioBackend : MonoBehaviour
     {
         public abstract void Initialize();
-        public abstract void StopBGM(bool allowFadeOut = false);
+        public abstract void StopBGM();
 
         public abstract void SetMasterVolume(float value);
         public abstract void SetMusicVolume(float value);

@@ -11,7 +11,7 @@ public abstract class LevelController8 : MonoBehaviour
 public abstract class LevelController8<LevelSO> : LevelController8
     where LevelSO : ScriptableObject
 {
-    [SerializeField] private LevelSO[] levels;
+    [SerializeField] protected LevelSO[] levels;
     //private PhaseSO[] phases;
     //private int phaseIndex;
 
@@ -35,7 +35,7 @@ public abstract class LevelController8<LevelSO> : LevelController8
     public void PhaseCompleted()
     {
         int sceneIndex = NextSceneIndex(out TransitionMode tMode);
-        core.LoadSceneAsync(sceneIndex, tMode, UniTask.Delay(1000));
+        core.LoadSceneAsync(sceneIndex, tMode);
     }
 
     private int NextSceneIndex(out TransitionMode tMode)

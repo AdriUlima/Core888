@@ -53,6 +53,7 @@ namespace Adri888
         public void NextScene() => LoadScene(CurrentSceneIndex + 1);
         public void PreviousScene() => LoadScene(CurrentSceneIndex - 1);
 
+        public async void LoadSceneAsync(int sceneIndex, TransitionMode tMode = TransitionMode.None) => LoadSceneAsync(sceneIndex, tMode, UniTask.Delay(1000));
         public async void LoadSceneAsync(int sceneIndex, TransitionMode tMode, UniTask waitTask)
         {
             bool noTransition = tMode == TransitionMode.None;

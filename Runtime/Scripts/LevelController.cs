@@ -8,7 +8,7 @@ public abstract class LevelController8 : MonoBehaviour
     public abstract void StartLevel(int n);
 }
 
-public abstract class LevelController<LevelSO> : LevelController
+public abstract class LevelController8<LevelSO> : LevelController8
     where LevelSO : ScriptableObject
 {
     [SerializeField] private LevelSO[] levels;

@@ -17,10 +17,9 @@ namespace Adri888.Gameplay
         [HideInInspector] public SelectionTarget selectionTarget;
         private bool isRestarting;*/
 
-        void Awake() => SceneManager.sceneLoaded += SceneLoaded;
-        void OnDestroy() => SceneManager.sceneLoaded -= SceneLoaded;
-
-        protected void SceneLoaded(Scene scene, LoadSceneMode loadMode)
+        protected void Start() => SceneManager.sceneLoaded += SceneLoaded;
+        protected void OnDestroy() => SceneManager.sceneLoaded -= SceneLoaded;
+        private void SceneLoaded(Scene scene, LoadSceneMode loadMode)
         {
             bool isGameplay = true;// core.IsGameplay();
             gameObject.SetActive(isGameplay);

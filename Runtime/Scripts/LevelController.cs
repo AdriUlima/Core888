@@ -3,7 +3,7 @@ using Cysharp.Threading.Tasks;
 using static Adri888.Adri888Core;
 using TransitionMode = Adri888.Core8.TransitionMode;
 
-public abstract class LevelController : MonoBehaviour
+public abstract class LevelController8 : MonoBehaviour
 {
     public abstract void StartLevel(int n);
 }

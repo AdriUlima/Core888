@@ -114,7 +114,5 @@ namespace Adri888
         where ScenesEnum : struct, Enum
     {
         public void LoadScene(ScenesEnum scenesEnum, TransitionMode loadMode = TransitionMode.None) => base.LoadScene(Convert.ToInt32(scenesEnum), loadMode);
-        
-        public override bool IsGameplay() => CurrentSceneIndex == 2; //todo
     }
 }

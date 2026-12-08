@@ -21,7 +21,7 @@ namespace Adri888.Gameplay
         protected void OnDestroy() => SceneManager.sceneLoaded -= SceneLoaded;
         private void SceneLoaded(Scene scene, LoadSceneMode loadMode)
         {
-            bool isGameplay = true;// core.IsGameplay();
+            bool isGameplay = IsGameplay();
             gameObject.SetActive(isGameplay);
             Time.timeScale = 1f;
             if (isGameplay) GameplayLoaded();
@@ -32,6 +32,7 @@ namespace Adri888.Gameplay
             //uiManager.UpdateHealth(HP, MaxHP);
         }
 
+        public abstract bool IsGameplay();
         protected abstract void GameplayLoaded();
 
         /*public void RestartLevel() => core.ReloadScene();
